@@ -1,0 +1,50 @@
+<div class="app-bg">
+
+  <div class="card">
+
+    <h2 class="title">📱 Mobile Recharge</h2>
+
+    <!-- Mobile Input -->
+    <div class="input-group">
+      <label>Mobile Number</label>
+      <input 
+        type="text" 
+        [(ngModel)]="mobileNumber" 
+        placeholder="Enter 10-digit number"
+        maxlength="10"
+      />
+    </div>
+
+    <!-- Plans -->
+    <h3 class="section-title">Select a Plan</h3>
+
+    <div class="plans">
+      <div 
+        class="plan-card" 
+        *ngFor="let plan of plans"
+        [class.active]="selectedPlan?.amount === plan.amount"
+        (click)="selectPlan(plan)"
+      >
+        <div class="plan-amount">₹{{ plan.amount }}</div>
+        <div class="plan-desc">{{ plan.desc }}</div>
+      </div>
+    </div>
+
+    <!-- Selected Plan -->
+    <div *ngIf="selectedPlan" class="selected-box">
+      <span>Selected Plan:</span>
+      <strong>₹{{ selectedPlan.amount }}</strong>
+    </div>
+
+    <!-- Button -->
+    <button 
+      class="pay-btn"
+      (click)="makePayment()" 
+      [disabled]="isProcessing"
+    >
+      {{ isProcessing ? 'Processing...' : 'Proceed to Pay' }}
+    </button>
+
+  </div>
+
+</div>
